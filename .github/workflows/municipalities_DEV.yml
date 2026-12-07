@@ -1,0 +1,78 @@
+name: DEV - I14Y Harvester Municipalities
+
+on:
+  schedule:
+    - cron: "0 3 1 1,4,7,10 *" # Quarterly harvest
+    - cron: "0 6 15 * *" # Keep-alive only
+  workflow_dispatch:
+    inputs:
+      until_date:
+        description: "DD.MM.YYYY; empty = catch up to today"
+        type: string
+        required: false
+      dry_run:
+        description: "Write payloads to output/ instead of publishing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: harvest-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    # Scheduled workflows are disabled after 60 days without repo activity
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/municipalities_DEV.yml/enable
+
+  harvest:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 3 1 1,4,7,10 *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run harvester script
+        env:
+          CLIENT_KEY: ${{ secrets.CLIENT_ID_DEV }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET_DEV }}
+          GET_TOKEN_URL: "https://identity.i14y.d.c.bfs.admin.ch/realms/bfs-sis-r/protocol/openid-connect/token"
+          API_BASE_URL: "https://api.i14y.d.c.bfs.admin.ch/api/partner/v1"
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          UNTIL_DATE: ${{ inputs.until_date }}
+          I14Y_RESPONSIBLE_EMAIL: ${{ vars.I14Y_RESPONSIBLE_EMAIL_DEV }}
+          I14Y_SEND_TENANT: "true"
+        run: python src/harvester.py
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvest_log
+          path: harvest_log.txt
+          if-no-files-found: ignore
+
+      - name: Upload output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: output
+          path: output/
+          if-no-files-found: ignore
