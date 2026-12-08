@@ -1,0 +1,7 @@
+﻿HistoricalCode,BfsCode,ValidFrom,ValidTo,Level,Parent,Name,ShortName,Inscription,Radiation,Rec_Type_fr,Rec_Type_de
+1,1,12.09.1848,,1,,Zürich,ZH,,,,
+2,2,12.09.1848,,1,,Bern / Berne,BE,,,,
+10053,101,12.09.1848,,2,1,Bezirk Affoltern,Affoltern,100,,,
+10285,243,01.01.2010,,2,2,Verwaltungskreis Seeland,Seeland,152,,,
+11742,2,12.09.1848,,3,10053,Affoltern am Albis,Affoltern am Albis,,,,
+14996,302,01.01.2010,,3,10285,Bargen (BE),Bargen (BE),2845,,,
