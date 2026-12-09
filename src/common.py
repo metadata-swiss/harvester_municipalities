@@ -172,6 +172,9 @@ class CommonI14YAPI:
     def _post_entries_batch(self, concept_id: str, batch: List[Dict]) -> None:
         url = f"{self.api_base_url}/concepts/{concept_id}/codelist-entries"
         response = self.session.post(url, json={"data": batch}, headers=self._headers(), timeout=REQUEST_TIMEOUT)
+        if response.status_code == 400:
+            # I14Y explains validation errors in the body, which raise_for_status drops.
+            logger.error("I14Y rejected %d entries: %s", len(batch), response.text[:2000])
         response.raise_for_status()
 
     @reauth_if_token_expired

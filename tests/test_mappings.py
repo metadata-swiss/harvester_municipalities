@@ -26,7 +26,7 @@ def test_snapshot_entries_are_flat_municipalities():
     assert build_snapshot_entries(records) == [{
         "code": "2", "name": {"de": "Affoltern am Albis", "fr": "Affoltern am Albis", "it": "Affoltern am Albis"},
         "annotations": [{"type": "CODE_HISTORY", "title": "11742"},
-                        {"type": "EXT_RESOURCE", "title": "", "uri": "https://ld.admin.ch/municipality/version/11742"}]}]
+                        {"type": "EXT_RESOURCE", "uri": "https://ld.admin.ch/municipality/version/11742"}]}]
 
 
 def test_snapshot_duplicate_bfs_code_is_rejected():
@@ -62,7 +62,7 @@ def test_history_entries_take_newest_record_and_validity():
     assert entries["10279"]["validTo"] == to_i14y_datetime(date(2013, 12, 31))
     assert entries["15000"]["validTo"] is None
     assert entries["10279"]["annotations"] == [
-        {"type": "EXT_RESOURCE", "title": "", "uri": "https://ld.admin.ch/municipality/version/10279"},
+        {"type": "EXT_RESOURCE", "uri": "https://ld.admin.ch/municipality/version/10279"},
         {"type": "CODE_BFS", "title": "229"}]
 
 

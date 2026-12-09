@@ -71,6 +71,8 @@ The gates apply to scheduled and manual runs alike. A gated run is a dry run: it
 
 DEV needs the secrets `CLIENT_ID_DEV` and `CLIENT_SECRET_DEV` and the variable `I14Y_RESPONSIBLE_EMAIL_DEV`. The person must be registered on DEV.
 
+The DEV web UI, for checking or cleaning up concepts by hand, is `https://public.i14y.d.c.bfs.admin.ch`.
+
 To switch ABN or PROD on:
 
 1. Wait for the business to validate the DEV result and settle the open points above.
