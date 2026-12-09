@@ -77,7 +77,6 @@ def municipality_list_key(records: "list[SourceRecord]") -> frozenset:
 def _ext_resource(record: SourceRecord) -> dict:
     return {
         "type": "EXT_RESOURCE",
-        "title": "",
         "uri": EXT_RESOURCE_URI.format(historical_code=record.historical_code),
     }
 
